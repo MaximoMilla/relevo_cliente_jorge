@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RELEVO — Trabajo para conductores, con condiciones claras</title>
+<meta name="description" content="Regístrate gratis, verifica tu perfil y recibe ofertas de trabajo de conductor con sueldo y condiciones claras desde el primer aviso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#191B20;
+  --ink-2:#4B505B;
+  --ink-3:#7A7F8A;
+  --bg:#FFFFFF;
+  --bg-2:#F6F6F4;
+  --line:#E6E5E1;
+  --dark:#15171C;
+  --dark-2:#1E2128;
+  --amber:#F5A81C;
+  --amber-dark:#B97C05;
+  --green:#1E7A4C;
+  --green-bg:#EAF4EE;
+  --disp:'Barlow Condensed',sans-serif;
+  --body:'Barlow',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h1,h2{font-weight:700;letter-spacing:-.015em;line-height:1.12}
+h2{font-size:clamp(1.75rem,3.4vw,2.4rem);margin-bottom:14px}
+h3{font-size:1.08rem;font-weight:600}
+.sub{color:var(--ink-2);font-size:1.1rem;max-width:56ch}
+.eyebrow{font-family:var(--disp);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.82rem;color:var(--amber-dark);display:block;margin-bottom:12px}
+.icon{width:26px;height:26px;stroke:var(--ink);stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- botones ---- */
+.btn{display:inline-block;font-weight:600;text-decoration:none;border-radius:8px;padding:13px 26px;font-size:1rem;cursor:pointer;border:1.5px solid transparent;transition:background .15s,border-color .15s,color .15s;text-align:center}
+.btn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn-primary{background:var(--amber);color:var(--dark)}
+.btn-primary:hover{background:#ffb93a}
+.btn-outline{border-color:#C9C8C3;color:var(--ink)}
+.btn-outline:hover{border-color:var(--ink)}
+.btn-outline-light{border-color:#454A55;color:#fff}
+.btn-outline-light:hover{border-color:#fff}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:#2b2f38}
+
+/* ---- nav ---- */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--disp);font-weight:700;font-size:1.45rem;letter-spacing:.13em;text-decoration:none;display:flex;align-items:center;gap:9px;color:var(--ink)}
+.nav-links{display:flex;gap:28px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;font-size:.95rem;font-weight:500;color:var(--ink-2)}
+.nav-links a:hover{color:var(--ink)}
+.nav .btn{padding:9px 20px;font-size:.92rem}
+.menu-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.menu-toggle span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0}
+
+/* ---- hero ---- */
+.hero{background:var(--dark);color:#fff;padding:100px 0 110px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.hero .eyebrow{color:var(--amber)}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.3rem);color:#fff}
+.hero .sub{color:#B9BEC8;margin:20px 0 32px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-note{margin-top:20px;font-size:.9rem;color:#7E8490}
+/* aviso de empleo de muestra: la firma de la página */
+.aviso{background:#fff;color:var(--ink);border-radius:14px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.aviso-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.aviso-head h3{font-size:1.15rem;line-height:1.3}
+.aviso-head small{color:var(--ink-3);font-size:.86rem}
+.sello{display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green);font-size:.78rem;font-weight:600;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.sello svg{width:13px;height:13px;stroke:var(--green);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.aviso-datos{list-style:none;padding:18px 0 6px;display:grid;gap:12px}
+.aviso-datos li{display:grid;grid-template-columns:120px 1fr;gap:12px;font-size:.94rem}
+.aviso-datos .k{color:var(--ink-3)}
+.aviso-datos .v{font-weight:600}
+.aviso-foot{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--ink-3)}
+
+/* ---- cifras ---- */
+.cifras{border-bottom:1px solid var(--line);background:var(--bg)}
+.cifras .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-top:44px;padding-bottom:44px;gap:32px}
+.cifra{border-left:1px solid var(--line);padding-left:24px}
+.cifra:first-child{border-left:0;padding-left:0}
+.cifra .num{font-family:var(--disp);font-weight:700;font-size:2.3rem;line-height:1;color:var(--ink)}
+.cifra .lbl{font-size:.92rem;color:var(--ink-2);margin-top:6px;max-width:32ch}
+.cifra .src{font-size:.75rem;color:var(--ink-3);margin-top:6px}
+
+/* ---- pasos ---- */
+.pasos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:52px}
+.paso .n{font-family:var(--disp);font-weight:700;font-size:1rem;color:var(--amber-dark);letter-spacing:.08em;display:block;margin-bottom:10px}
+.paso h3{margin-bottom:8px;font-size:1.15rem}
+.paso p{color:var(--ink-2);font-size:.97rem}
+
+/* ---- transparencia (2 col) ---- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.check-list{list-style:none;display:grid;gap:16px;margin-top:28px}
+.check-list li{display:flex;gap:14px;align-items:flex-start}
+.check-list .tick{flex:0 0 auto;width:22px;height:22px;margin-top:3px}
+.check-list .tick svg{width:22px;height:22px;stroke:var(--green);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.check-list b{display:block;font-weight:600}
+.check-list span{color:var(--ink-2);font-size:.95rem}
+.panel{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:34px}
+.panel h3{font-size:1.05rem;margin-bottom:20px;color:var(--ink-3);font-weight:500}
+.benef{display:grid;gap:22px}
+.benef-item{display:flex;gap:16px;align-items:flex-start}
+.benef-item .icon{flex:0 0 auto;margin-top:2px}
+.benef-item b{display:block;font-weight:600}
+.benef-item span{color:var(--ink-2);font-size:.94rem}
+
+/* ---- empresas ---- */
+.empresas{background:var(--dark);color:#fff}
+.empresas h2{color:#fff}
+.empresas .sub{color:#B9BEC8}
+.empresas .eyebrow{color:var(--amber)}
+.planes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.plan{background:var(--dark-2);border:1px solid #2C3039;border-radius:14px;padding:32px 28px;display:flex;flex-direction:column}
+.plan.destacado{border-color:var(--amber)}
+.plan .tag{font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;height:16px}
+.plan h3{font-size:1.3rem;color:#fff}
+.plan .para{color:#8B909C;font-size:.9rem;margin-bottom:18px}
+.precio{font-family:var(--disp);font-weight:700;font-size:2.3rem;color:#fff}
+.precio span{font-family:var(--body);font-weight:500;font-size:.9rem;color:#8B909C}
+.plan ul{list-style:none;margin:20px 0 28px;display:grid;gap:10px;flex:1}
+.plan li{color:#C6CAD4;font-size:.94rem;padding-left:24px;position:relative}
+.plan li svg{position:absolute;left:0;top:5px;width:15px;height:15px;stroke:var(--amber);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.nota{font-size:.82rem;color:var(--ink-3);margin-top:28px;max-width:78ch}
+.empresas .nota{color:#7E8490}
+.dif{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px;padding-top:52px;border-top:1px solid #2C3039}
+.dif h3{color:#fff;margin-bottom:6px;font-size:1.02rem}
+.dif p{color:#9CA1AC;font-size:.92rem}
+
+/* ---- registro ---- */
+.registro{background:var(--bg-2)}
+.registro-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:36px}
+.form h3{font-size:1.3rem;margin-bottom:4px}
+.form .fs{color:var(--ink-3);font-size:.9rem;margin-bottom:24px}
+.campo{margin-bottom:16px}
+.campo label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px}
+.campo input,.campo select{width:100%;padding:12px 14px;border:1px solid #D8D7D2;border-radius:8px;font-family:var(--body);font-size:.95rem;background:#fff;color:var(--ink)}
+.campo input:focus,.campo select:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+.form small{display:block;color:var(--ink-3);font-size:.8rem;margin-top:14px}
+.form-ok{display:none;background:var(--green-bg);border:1px solid #CBE3D4;color:var(--green);border-radius:8px;padding:13px 16px;margin-top:14px;font-size:.94rem}
+
+/* ---- footer ---- */
+footer{background:var(--dark);color:#8B909C;padding:52px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.foot .logo{color:#fff}
+.foot nav{display:flex;gap:26px;flex-wrap:wrap}
+.foot a{color:#8B909C;text-decoration:none;font-size:.92rem}
+.foot a:hover{color:#fff}
+.legal{margin-top:36px;padding-top:22px;border-top:1px solid #2C3039;font-size:.78rem;color:#6A707D;line-height:1.7;max-width:90ch}
+
+/* ---- responsive ---- */
+@media(max-width:900px){
+  section{padding:64px 0}
+  .hero{padding:64px 0 72px}
+  .hero-grid,.split,.registro-grid{grid-template-columns:1fr;gap:44px}
+  .pasos-grid,.planes-grid,.dif{grid-template-columns:1fr;gap:32px}
+  .cifras .wrap{grid-template-columns:1fr;gap:24px}
+  .cifra{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
+  .cifra:first-child{border-top:0;padding-top:0}
+  .nav-links{position:fixed;inset:68px 0 auto 0;background:#fff;flex-direction:column;padding:24px;gap:18px;display:none;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#inicio" aria-label="Relevo, inicio">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#F5A81C" stroke-width="2"/><path d="M7.5 18.5v-11h6a3.5 3.5 0 0 1 0 7h-3.5l5 4" stroke="#F5A81C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      RELEVO
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" id="menuBtn"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#como-funciona">Cómo funciona</a></li>
+      <li><a href="#beneficios">Beneficios</a></li>
+      <li><a href="#empresas">Para empresas</a></li>
+      <li><a class="btn btn-primary" href="#registro">Regístrate gratis</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio" style="padding-top:100px">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Bolsa de conductores verificados · Chile</span>
+      <h1>Encuentra trabajo de conductor con condiciones claras desde el primer aviso</h1>
+      <p class="sub">Sueldo, viático, vehículo, ruta y turnos: todo a la vista antes de postular. Te verificamos una vez, gratis, y las empresas serias te contactan a ti.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="#registro">Regístrate gratis</a>
+        <a class="btn btn-outline-light" href="#empresas">Necesito conductores</a>
+      </div>
+      <p class="hero-note">Registro gratuito y permanente. Partimos con licencias A4–A5 en la Región Metropolitana.</p>
+    </div>
+    <div class="aviso" aria-label="Ejemplo de aviso de empleo en Relevo">
+      <div class="aviso-head">
+        <div>
+          <h3>Conductor A5 · Tracto camión</h3>
+          <small>Transportes del Pacífico · Santiago</small>
+        </div>
+        <span class="sello"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Condiciones verificadas</span>
+      </div>
+      <ul class="aviso-datos">
+        <li><span class="k">Sueldo líquido</span><span class="v">$1.250.000</span></li>
+        <li><span class="k">Viático</span><span class="v">$15.000 por día en ruta</span></li>
+        <li><span class="k">Vehículo</span><span class="v">Scania R450, año 2022</span></li>
+        <li><span class="k">Ruta</span><span class="v">Santiago – Valparaíso</span></li>
+        <li><span class="k">Turnos</span><span class="v">5×2, diurno</span></li>
+      </ul>
+      <p class="aviso-foot">Así se ve un aviso en Relevo: sin sorpresas al llegar al trabajo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CIFRAS ================= -->
+<div class="cifras" aria-label="El contexto del mercado">
+  <div class="wrap">
+    <div class="cifra"><div class="num">15–20 mil</div><div class="lbl">conductores faltan hoy en Chile: las empresas te están buscando</div></div>
+    <div class="cifra"><div class="num">~40.000</div><div class="lbl">empresas de transporte terrestre necesitan cubrir sus rutas</div></div>
+    <div class="cifra"><div class="num">Hasta 30%</div><div class="lbl">de déficit de conductores en algunas empresas del rubro</div><div class="src">Fuentes: Diario Financiero y La Tercera</div></div>
+  </div>
+</div>
+
+<!-- ================= CÓMO FUNCIONA ================= -->
+<section id="como-funciona">
+  <div class="wrap">
+    <span class="eyebrow">Cómo funciona</span>
+    <h2>Tres pasos y las empresas te encuentran a ti</h2>
+    <p class="sub">Deja de postular a avisos sin información. En Relevo tu perfil verificado trabaja por ti.</p>
+    <div class="pasos-grid">
+      <div class="paso">
+        <span class="n">Paso 1</span>
+        <h3>Regístrate gratis</h3>
+        <p>Nombre, teléfono, clase de licencia y experiencia. Toma menos de dos minutos y no pagas nunca.</p>
+      </div>
+      <div class="paso">
+        <span class="n">Paso 2</span>
+        <h3>Verificamos tu perfil</h3>
+        <p>Validamos tu licencia, tu hoja de vida de conductor y tu experiencia real: qué carga, qué rutas y qué equipos has manejado.</p>
+      </div>
+      <div class="paso">
+        <span class="n">Paso 3</span>
+        <h3>Recibe ofertas claras</h3>
+        <p>Las empresas desbloquean tu contacto solo si su oferta calza contigo. Cada aviso muestra sueldo, viático, vehículo, ruta y turnos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFICIOS ================= -->
+<section id="beneficios" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Por qué conviene</span>
+      <h2>Sin sorpresas al llegar al trabajo</h2>
+      <p class="sub">Muchos conductores renuncian a las dos semanas porque el sueldo, el viático o el camión no eran los prometidos. Relevo existe para terminar con eso.</p>
+      <ul class="check-list">
+        <li>
+          <span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><b>Condiciones reales, por escrito</b><span>El aviso publica lo que la empresa se compromete a cumplir.</span></div>
+        </li>
+        <li>
+          <span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><b>Menos trámite, más trabajo</b><span>Te verificas una vez y sirves para todas las ofertas. Nada de repetir papeles en cada postulación.</span></div>
+        </li>
+        <li>
+          <span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <div><b>Tu perfil vale más</b><span>El sello de conductor verificado te diferencia frente a cientos de currículums sin validar.</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Además, por estar en Relevo</h3>
+      <div class="benef">
+        <div class="benef-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+          <div><b>Sello de conductor verificado</b><span>Licencia, hoja de vida y experiencia validadas.</span></div>
+        </div>
+        <div class="benef-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v4.5l3 2"/></svg>
+          <div><b>Recordatorio de vencimiento</b><span>Te avisamos antes de que venza tu licencia o control.</span></div>
+        </div>
+        <div class="benef-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0"/><circle cx="12" cy="7" r="3.5"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+          <div><b>Bono por referidos</b><span>Recibes un pago por cada colega que se registra y verifica.</span></div>
+        </div>
+        <div class="benef-item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 4v5c0 4.4-2.9 7.6-7 9-4.1-1.4-7-4.6-7-9V7l7-4z"/></svg>
+          <div><b>Convenios y descuentos</b><span>Beneficios por permanencia, aunque no estés buscando empleo.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EMPRESAS ================= -->
+<section class="empresas" id="empresas">
+  <div class="wrap">
+    <span class="eyebrow">Para empresas</span>
+    <h2>Contrata conductores ya verificados</h2>
+    <p class="sub">Sin filtrar decenas de currículums ni validar licencias a mano. Cada match desbloquea el contacto de un conductor con licencia vigente, hoja de vida al día y experiencia confirmada. Si los datos no son válidos, el match se reembolsa.</p>
+
+    <div class="planes-grid">
+      <div class="plan">
+        <span class="tag"></span>
+        <h3>Básico</h3>
+        <p class="para">Transportista pequeño</p>
+        <div class="precio">$29.000 <span>/ mes</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>4 matches al mes</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conductores verificados</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Matches extra a la venta</li>
+        </ul>
+        <a class="btn btn-outline-light" href="mailto:contacto@relevo.cl?subject=Plan%20B%C3%A1sico%20%E2%80%94%20quiero%20contratar">Contratar plan</a>
+      </div>
+      <div class="plan destacado">
+        <span class="tag">Más usado</span>
+        <h3>Pro</h3>
+        <p class="para">Empresa en crecimiento</p>
+        <div class="precio">$59.000 <span>/ mes</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>12 matches al mes</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conductores verificados</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Matches extra a la venta</li>
+        </ul>
+        <a class="btn btn-primary" href="mailto:contacto@relevo.cl?subject=Plan%20Pro%20%E2%80%94%20quiero%20contratar">Contratar plan</a>
+      </div>
+      <div class="plan">
+        <span class="tag"></span>
+        <h3>Flota</h3>
+        <p class="para">Empresas grandes</p>
+        <div class="precio">$129.000 <span>/ mes</span></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Matches ilimitados</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Conductores verificados</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Matches extra a la venta</li>
+        </ul>
+        <a class="btn btn-outline-light" href="mailto:contacto@relevo.cl?subject=Plan%20Flota%20%E2%80%94%20quiero%20contratar">Contratar plan</a>
+      </div>
+    </div>
+    <p class="nota">Un match corresponde a desbloquear el contacto de un conductor verificado dentro de la plataforma. El registro del conductor es siempre gratuito. Cifras ilustrativas, sujetas a validación.</p>
+
+    <div class="dif">
+      <div>
+        <h3>Verificación real</h3>
+        <p>Los portales genéricos publican a cualquiera. En Relevo, cada perfil pasó por validación de licencia, hoja de vida y experiencia.</p>
+      </div>
+      <div>
+        <h3>Transparencia que retiene</h3>
+        <p>Cuando el aviso dice la verdad, el conductor no renuncia a las dos semanas. Menos rotación, menos camiones detenidos.</p>
+      </div>
+      <div>
+        <h3>Coincidencia precisa</h3>
+        <p>Cruzamos lo que ofrece tu empresa con lo que busca el conductor, para que cada contacto valga la pena.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REGISTRO ================= -->
+<section class="registro" id="registro">
+  <div class="wrap registro-grid">
+    <div>
+      <span class="eyebrow">Regístrate gratis</span>
+      <h2>Tu próximo trabajo empieza aquí</h2>
+      <p class="sub">Deja tus datos y te contactamos por WhatsApp para iniciar tu verificación. Una vez verificado, las empresas te encuentran a ti — con las condiciones claras desde el primer mensaje.</p>
+    </div>
+    <form class="form" id="formConductor" novalidate>
+      <h3>Registro de conductor</h3>
+      <p class="fs">Gratis, hoy y siempre. Partimos con licencias A4–A5 en la RM.</p>
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" required autocomplete="name" placeholder="Juan Pérez González">
+      </div>
+      <div class="campo">
+        <label for="telefono">Teléfono (WhatsApp)</label>
+        <input type="tel" id="telefono" name="telefono" required autocomplete="tel" placeholder="+56 9 1234 5678">
+      </div>
+      <div class="campo">
+        <label for="licencia">Clase de licencia</label>
+        <select id="licencia" name="licencia" required>
+          <option value="">Selecciona tu licencia</option>
+          <option>A2</option><option>A3</option><option>A4</option><option>A5</option><option>Otra</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="experiencia">Años de experiencia</label>
+        <select id="experiencia" name="experiencia" required>
+          <option value="">Selecciona</option>
+          <option>Menos de 1 año</option><option>1 a 3 años</option><option>3 a 10 años</option><option>Más de 10 años</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-dark" style="width:100%">Iniciar mi verificación</button>
+      <div class="form-ok" id="formOk" role="status">Listo. Recibimos tus datos y te contactaremos por WhatsApp para iniciar tu verificación.</div>
+      <small>¿Eres empresa? Escríbenos a <a href="mailto:contacto@relevo.cl">contacto@relevo.cl</a> o revisa los <a href="#empresas">planes</a>.</small>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#inicio">
+        <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" stroke="#F5A81C" stroke-width="2"/><path d="M7.5 18.5v-11h6a3.5 3.5 0 0 1 0 7h-3.5l5 4" stroke="#F5A81C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        RELEVO
+      </a>
+      <nav aria-label="Enlaces del sitio">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#beneficios">Beneficios</a>
+        <a href="#empresas">Para empresas</a>
+        <a href="#registro">Registro</a>
+        <a href="mailto:contacto@relevo.cl">Contacto</a>
+      </nav>
+    </div>
+    <p class="legal">© 2026 Relevo · Santiago, Chile. El conductor adecuado, verificado y disponible de inmediato. Cifras de mercado: Diario Financiero, La Tercera y prensa sectorial chilena (2025). Precios ilustrativos, sujetos a validación.</p>
+  </div>
+</footer>
+
+<script>
+// Navegación interna con scroll garantizado
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const destino = document.querySelector(a.getAttribute('href'));
+    if (!destino) return;
+    e.preventDefault();
+    destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Menú móvil
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  navLinks.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', 'false');
+}));
+
+// Formulario (demo con validación en cliente)
+const form = document.getElementById('formConductor');
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!form.checkValidity()) { form.reportValidity(); return; }
+  document.getElementById('formOk').style.display = 'block';
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.textContent = 'Datos enviados';
+});
+</script>
+</body>
+</html>
